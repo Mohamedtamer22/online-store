@@ -1,0 +1,470 @@
+// ==========================================================================
+// Base typography, layout primitives & utilities
+// ==========================================================================
+@use "../abstracts" as *;
+
+body {
+  font-family: $font-body;
+  font-size: 1rem;
+  color: $ink-soft;
+  background: $surface;
+  overflow-x: hidden;
+
+  &.no-scroll {
+    overflow: hidden;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-display;
+  color: $ink;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+strong {
+  color: $ink;
+  font-weight: 600;
+}
+
+// Layout -------------------------------------------------------------------
+.container {
+  width: 100%;
+  max-width: $container;
+  margin-inline: auto;
+  padding-inline: $gutter;
+
+  @include mq(sm) {
+    padding-inline: 18px;
+  }
+}
+
+.section {
+  padding-block: clamp(64px, 8vw, 110px);
+
+  &--muted {
+    background: $bg;
+  }
+
+  &--tight {
+    padding-block: clamp(48px, 6vw, 76px);
+  }
+}
+
+.section-head {
+  max-width: 660px;
+  margin: 0 auto clamp(36px, 5vw, 56px);
+  text-align: center;
+
+  &__title {
+    margin-top: 12px;
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    line-height: 1.12;
+  }
+
+  &__text {
+    margin-top: 14px;
+    color: $muted;
+    font-size: 1.02rem;
+  }
+
+  &--left {
+    margin-inline: 0;
+    text-align: left;
+  }
+
+  &--split {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px 28px;
+    max-width: none;
+    margin-inline: 0;
+    text-align: left;
+
+    > div {
+      max-width: 640px;
+    }
+
+    .section-head__text {
+      margin-top: 10px;
+    }
+  }
+}
+
+.section-foot {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-body;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: $brand;
+
+  &--light {
+    color: $brand-tint;
+  }
+
+  &--pill {
+    padding: 8px 16px;
+    border-radius: $radius-pill;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba($brand, 0.14);
+    backdrop-filter: blur(8px);
+  }
+
+  &__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: $brand-bright;
+    box-shadow: 0 0 0 4px rgba($brand-bright, 0.18);
+  }
+}
+
+// Accessibility ------------------------------------------------------------
+.sr-only {
+  @include visually-hidden;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 2000;
+  padding: 10px 18px;
+  border-radius: $radius-pill;
+  background: $ink;
+  color: #fff;
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform $transition;
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
+:focus-visible {
+  outline: 3px solid rgba($brand-bright, 0.55);
+  outline-offset: 3px;
+}
+
+// Scroll reveal (only hidden when JS is available) -------------------------
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 0.75s $ease, transform 0.75s $ease;
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.js [data-reveal="left"] {
+  transform: translate3d(-36px, 0, 0);
+}
+
+.js [data-reveal="right"] {
+  transform: translate3d(36px, 0, 0);
+}
+
+.js [data-reveal="zoom"] {
+  transform: scale(0.93);
+}
+
+.js [data-reveal="fade"] {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Shared keyframes -----------------------------------------------------------
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -16px, 0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba($brand-bright, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba($brand-bright, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba($brand-bright, 0);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes fade-up-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shake {
+  10%,
+  90% {
+    transform: translateX(-1px);
+  }
+  20%,
+  80% {
+    transform: translateX(2px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-4px);
+  }
+  40%,
+  60% {
+    transform: translateX(4px);
+  }
+}
+
+// Data tables (size guide, shipping rates, help centre) ---------------------
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+
+  th,
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid $line-soft;
+    white-space: nowrap;
+  }
+
+  thead th {
+    background: $bg;
+    font-family: $font-body;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $muted;
+  }
+
+  tbody th {
+    font-weight: 600;
+    color: $ink;
+  }
+
+  tbody td {
+    color: $ink-soft;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody tr:hover td,
+  tbody tr:hover th {
+    background: rgba($brand-soft, 0.6);
+  }
+}
+
+// Long-form content (journal articles, legal pages, help) --------------------
+.prose {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: $ink-soft;
+
+  > * + * {
+    margin-top: 1.15em;
+  }
+
+  h2 {
+    margin-top: 2.1em;
+    font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+    line-height: 1.25;
+  }
+
+  h3 {
+    margin-top: 1.8em;
+    font-size: 1.18rem;
+  }
+
+  p,
+  li {
+    color: $ink-soft;
+  }
+
+  strong {
+    color: $ink;
+  }
+
+  a {
+    color: $brand;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    transition: color $transition;
+
+    &:hover {
+      color: $brand-dark;
+    }
+  }
+
+  ul,
+  ol {
+    padding-left: 1.35em;
+  }
+
+  ul li {
+    list-style: disc;
+  }
+
+  ol li {
+    list-style: decimal;
+  }
+
+  li + li {
+    margin-top: 0.5em;
+  }
+
+  blockquote {
+    margin: 2em 0;
+    padding: 20px 24px;
+    border-left: 3px solid $brand-bright;
+    border-radius: 0 $radius-md $radius-md 0;
+    background: $brand-soft;
+    font-family: $font-display;
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.55;
+    color: $brand-dark;
+  }
+
+  figure {
+    margin: 2em 0;
+
+    img {
+      width: 100%;
+      border-radius: $radius-lg;
+    }
+
+    figcaption {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: $muted;
+      text-align: center;
+    }
+  }
+
+  hr {
+    margin: 2.5em 0;
+    border: 0;
+    border-top: 1px solid $line-soft;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+
+    th,
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid $line-soft;
+      text-align: left;
+    }
+
+    thead th {
+      background: $bg;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: $muted;
+    }
+  }
+}
+
+// Text helpers ---------------------------------------------------------------
+.text-brand {
+  color: $brand;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: $brand;
+  transition: gap $transition, color $transition;
+
+  i {
+    font-size: 0.8em;
+    transition: transform $transition;
+  }
+
+  &:hover {
+    color: $brand-dark;
+
+    i {
+      transform: translateX(3px);
+    }
+  }
+}

@@ -1,0 +1,319 @@
+// ==========================================================================
+// Full-screen search overlay with live suggestions
+// ==========================================================================
+@use "../abstracts" as *;
+
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: $z-search;
+  display: flex;
+  justify-content: center;
+  padding: clamp(14px, 7vh, 84px) 20px 20px;
+  background: rgba(8, 13, 24, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    align-self: flex-start;
+    width: min(760px, 100%);
+    max-height: calc(100vh - clamp(14px, 7vh, 84px) - 20px);
+    background: $surface;
+    border-radius: $radius-xl;
+    box-shadow: $shadow-lg;
+    overflow: hidden;
+    transform: translateY(-18px) scale(0.98);
+    transition: transform 0.4s $ease;
+  }
+
+  &.is-open &__panel {
+    transform: none;
+  }
+
+  &__head {
+    padding: 20px 22px 14px;
+    border-bottom: 1px solid $line-soft;
+  }
+
+  &__field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    > i {
+      color: $brand;
+      font-size: 1.05rem;
+    }
+
+    input {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 10px 0;
+      border: 0;
+      background: transparent;
+      font-family: $font-display;
+      font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+      font-weight: 500;
+      color: $ink;
+
+      &::placeholder {
+        color: #94a3b8;
+      }
+
+      &:focus {
+        outline: none;
+      }
+
+      &::-webkit-search-cancel-button {
+        cursor: pointer;
+      }
+    }
+  }
+
+  &__close {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: $surface-alt;
+    color: $ink;
+    transition: background $transition, color $transition,
+      transform $transition;
+    @include focus-ring;
+
+    &:hover {
+      background: $ink;
+      color: #fff;
+      transform: rotate(90deg);
+    }
+  }
+
+  &__hint {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+    font-size: 0.76rem;
+    color: $muted;
+
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      padding: 2px 7px;
+      border: 1px solid $line;
+      border-bottom-width: 2px;
+      border-radius: 6px;
+      background: $bg;
+      font-family: $font-body;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: $ink-soft;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 16px 22px 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  &__chips {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+
+    > span {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: $muted;
+    }
+
+    button {
+      padding: 6px 13px;
+      border: 1px solid $line;
+      border-radius: $radius-pill;
+      background: $surface;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: $ink-soft;
+      transition: background $transition, border-color $transition,
+        color $transition;
+      @include focus-ring;
+
+      &:hover {
+        border-color: rgba($brand, 0.4);
+        background: $brand-soft;
+        color: $brand-dark;
+      }
+    }
+  }
+
+  &__all {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: $brand;
+    transition: gap $transition, color $transition;
+
+    i {
+      font-size: 0.72em;
+      transition: transform $transition;
+    }
+
+    &:hover {
+      color: $brand-dark;
+
+      i {
+        transform: translateX(3px);
+      }
+    }
+  }
+
+  @include mq(sm) {
+    padding: 0;
+
+    &__panel {
+      width: 100%;
+      max-height: 100vh;
+      height: 100%;
+      border-radius: 0;
+    }
+
+    &__head {
+      padding: 16px 16px 12px;
+    }
+
+    &__body {
+      padding: 14px 16px 20px;
+    }
+  }
+}
+
+.search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  &__label {
+    margin-bottom: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $muted;
+  }
+}
+
+.search-result {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 10px;
+  border-radius: $radius-md;
+  transition: background $transition;
+
+  &:hover,
+  &:focus-visible {
+    background: $bg;
+  }
+
+  &__media {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f4f4f6;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__name {
+    display: block;
+    font-family: $font-body;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: $ink;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__meta {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.76rem;
+    color: $muted;
+  }
+
+  &__price {
+    font-family: $font-display;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: $ink;
+    white-space: nowrap;
+  }
+}
+
+.search-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 30px 16px 22px;
+  text-align: center;
+  color: $muted;
+
+  i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 6px;
+    border-radius: 50%;
+    background: $brand-soft;
+    color: $brand;
+    font-size: 1.15rem;
+  }
+
+  strong {
+    font-size: 0.98rem;
+  }
+
+  span {
+    font-size: 0.85rem;
+  }
+}

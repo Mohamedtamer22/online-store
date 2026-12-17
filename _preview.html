@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>NOVA desktop preview harness (temporary)</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #0b1220;
+        overflow: hidden;
+      }
+      #frame {
+        display: block;
+        width: 1440px;
+        height: 900px;
+        border: 0;
+        background: #fff;
+        transform: scale(0.55);
+        transform-origin: 0 0;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe id="frame" src="./index.html" title="Preview"></iframe>
+    <script>
+      const frame = document.getElementById("frame");
+      window.preview = {
+        go(src) {
+          return new Promise((resolve) => {
+            const done = () => {
+              frame.removeEventListener("load", done);
+              const win = frame.contentWindow;
+              const ready = () => {
+                if (win.NovaStore && win.document.readyState === "complete") {
+                  resolve(true);
+                } else {
+                  setTimeout(ready, 60);
+                }
+              };
+              ready();
+            };
+            frame.addEventListener("load", done);
+            frame.src = src;
+          });
+        },
+        scroll(y) {
+          frame.contentWindow.scrollTo({ top: y, behavior: "instant" });
+          return Math.round(frame.contentWindow.scrollY);
+        },
+        size(w, h, scale) {
+          frame.style.width = w + "px";
+          frame.style.height = h + "px";
+          frame.style.transform = "scale(" + scale + ")";
+        },
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,240 @@
+// ==========================================================================
+// Sticky site header, navigation & scroll progress
+// ==========================================================================
+@use "../abstracts" as *;
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: $z-progress;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, $brand-bright, $brand, $accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  transition: transform 0.1s linear;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(11, 18, 32, 0.06);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  transition: box-shadow $transition, background $transition;
+
+  &.is-scrolled {
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 10px 30px -18px rgba(11, 18, 32, 0.25);
+  }
+
+  &__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    height: $header-height;
+  }
+}
+
+// Logo ----------------------------------------------------------------------
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  @include focus-ring;
+  border-radius: $radius-sm;
+
+  &__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, $brand-bright, $brand-dark);
+    color: #fff;
+    box-shadow: 0 8px 18px -8px rgba($brand, 0.7);
+
+    svg {
+      width: 19px;
+      height: 19px;
+    }
+  }
+
+  &__text {
+    font-family: $font-display;
+    font-size: 1.32rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: $ink;
+    line-height: 1;
+
+    &::after {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin-left: 3px;
+      border-radius: 50%;
+      background: $brand-bright;
+    }
+  }
+
+  &--light {
+    .logo__text {
+      color: #fff;
+    }
+  }
+}
+
+// Navigation ----------------------------------------------------------------
+.main-nav {
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .nav-link {
+    position: relative;
+    display: block;
+    padding: 9px 15px;
+    border-radius: $radius-pill;
+    color: $ink-soft;
+    font-size: 0.93rem;
+    font-weight: 500;
+    transition: color $transition, background $transition;
+    @include focus-ring;
+
+    &:hover {
+      color: $ink;
+      background: $surface-alt;
+    }
+
+    &.is-active {
+      color: $brand-dark;
+      background: $brand-soft;
+      font-weight: 600;
+    }
+  }
+}
+
+// Header icon actions ---------------------------------------------------------
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+
+  .icon-btn .cart-count,
+  .icon-btn .wishlist-count {
+    top: 1px;
+    right: -1px;
+  }
+
+  .wishlist-link {
+    position: relative;
+  }
+}
+
+.nav-toggle {
+  display: none;
+}
+
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: $z-header - 10;
+  background: rgba(8, 13, 24, 0.45);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@include mq(lg) {
+  .nav-toggle {
+    display: inline-flex;
+    order: 4;
+  }
+
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 12px 24px 20px;
+    background: rgba(255, 255, 255, 0.98);
+    border-bottom: 1px solid $line-soft;
+    box-shadow: 0 24px 40px -24px rgba(11, 18, 32, 0.35);
+    backdrop-filter: blur(16px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.28s ease, transform 0.28s $ease,
+      visibility 0.28s ease;
+    max-height: calc(100vh - #{$header-height});
+    overflow-y: auto;
+
+    &.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .nav-list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    .nav-link {
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+  }
+}
+
+@include mq(sm) {
+  .site-header__inner {
+    height: 64px;
+    gap: 10px;
+  }
+
+  .logo__mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+
+  .logo__text {
+    font-size: 1.12rem;
+  }
+
+  .header-actions {
+    gap: 0;
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      font-size: 0.95rem;
+    }
+  }
+
+  .main-nav {
+    padding-inline: 18px;
+  }
+}

@@ -1,0 +1,223 @@
+// ==========================================================================
+// Shop page
+// ==========================================================================
+@use "../abstracts" as *;
+
+.shop {
+  &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 18px;
+    margin-bottom: 18px;
+  }
+}
+
+.shop-search {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 320px;
+
+  i {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    color: $muted;
+    font-size: 0.86rem;
+    pointer-events: none;
+  }
+
+  input {
+    width: 100%;
+    padding: 11px 16px 11px 42px;
+    border: 1.5px solid $line;
+    border-radius: $radius-pill;
+    background: $surface;
+    font-size: 0.9rem;
+    transition: border-color $transition, box-shadow $transition;
+
+    &::placeholder {
+      color: #94a3b8;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $brand-bright;
+      box-shadow: 0 0 0 4px rgba($brand-bright, 0.14);
+    }
+
+    &::-webkit-search-cancel-button {
+      cursor: pointer;
+    }
+  }
+
+  @include mq(md) {
+    max-width: none;
+  }
+}
+
+.shop-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 2 1 auto;
+}
+
+.shop-sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+
+  label {
+    font-size: 0.82rem;
+    color: $muted;
+    white-space: nowrap;
+  }
+
+  select {
+    appearance: none;
+    padding: 11px 40px 11px 16px;
+    border: 1.5px solid $line;
+    border-radius: $radius-pill;
+    background-color: $surface;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%2364748b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    color: $ink;
+    font-size: 0.87rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color $transition, box-shadow $transition;
+
+    &:focus {
+      outline: none;
+      border-color: $brand-bright;
+      box-shadow: 0 0 0 4px rgba($brand-bright, 0.14);
+    }
+  }
+
+  @include mq(md) {
+    width: 100%;
+    margin-left: 0;
+
+    select {
+      flex: 1 1 auto;
+    }
+  }
+}
+
+.shop-count {
+  margin-bottom: 24px;
+  font-size: 0.86rem;
+  color: $muted;
+
+  strong {
+    color: $ink;
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 24px;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: $radius-lg;
+  background: $bg;
+  text-align: center;
+
+  &[hidden] {
+    display: none;
+  }
+
+  i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: $brand-soft;
+    color: $brand;
+    font-size: 1.35rem;
+  }
+
+  h3 {
+    margin-top: 16px;
+    font-size: 1.25rem;
+  }
+
+  p {
+    margin-top: 6px;
+    max-width: 320px;
+    color: $muted;
+    font-size: 0.92rem;
+  }
+
+  .btn {
+    margin-top: 20px;
+  }
+}
+
+// Toolbar additions ------------------------------------------------------------
+.shop-types {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+
+  &__label {
+    margin-right: 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $muted;
+  }
+
+  .chip {
+    padding: 7px 14px;
+    font-size: 0.82rem;
+    border-color: $line-soft;
+    background: $bg;
+
+    &.is-active {
+      background: $brand;
+      border-color: $brand;
+    }
+  }
+
+  @include mq(md) {
+    margin-top: -4px;
+  }
+}
+
+.shop-load {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(30px, 4vw, 46px);
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__hint {
+    font-size: 0.8rem;
+    color: $muted;
+  }
+}
+
+.shop-recent {
+  padding-block: clamp(46px, 6vw, 72px);
+  border-top: 1px solid $line-soft;
+  background: $bg;
+
+  &[hidden] {
+    display: none;
+  }
+}

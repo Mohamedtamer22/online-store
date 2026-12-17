@@ -1,0 +1,37 @@
+// ==========================================================================
+// NOVA Store — main stylesheet entry
+// Compile: npm run build:css  (or: npx sass assets/scss/main.scss assets/css/main.css --style=expanded --no-source-map)
+// ==========================================================================
+
+// Base
+@use "base/reset";
+@use "base/base";
+
+// Reusable components
+@use "components/buttons";
+@use "components/badges";
+@use "components/forms";
+@use "components/product-card";
+@use "components/toast";
+@use "components/cart";
+@use "components/search";
+@use "components/modal";
+@use "components/ticker";
+
+// Layout
+@use "layout/announcement";
+@use "layout/header";
+@use "layout/page-hero";
+@use "layout/footer";
+
+// Pages
+@use "pages/home";
+@use "pages/shop";
+@use "pages/product";
+@use "pages/wishlist";
+@use "pages/journal";
+@use "pages/help";
+@use "pages/about";
+@use "pages/contact";
+@use "pages/legal";
+@use "pages/not-found";

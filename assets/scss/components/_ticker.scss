@@ -1,0 +1,69 @@
+// ==========================================================================
+// Marquee ticker band
+// ==========================================================================
+@use "../abstracts" as *;
+
+.ticker {
+  position: relative;
+  overflow: hidden;
+  padding-block: 15px;
+  background: linear-gradient(90deg, $ink 0%, #10202f 50%, $ink 100%);
+  color: #fff;
+  border-block: 1px solid rgba(255, 255, 255, 0.06);
+
+  &__track {
+    display: flex;
+    width: max-content;
+    animation: marquee 38s linear infinite;
+  }
+
+  &:hover &__track,
+  &:focus-within &__track {
+    animation-play-state: paused;
+  }
+
+  &__group {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 42px;
+    padding-right: 42px;
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: $font-display;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.88);
+
+    i {
+      color: $brand-bright;
+      font-size: 0.66rem;
+    }
+
+    strong {
+      color: #5eead4;
+      font-weight: 700;
+    }
+  }
+
+  @include mq(sm) {
+    padding-block: 12px;
+
+    &__item {
+      font-size: 0.76rem;
+      gap: 10px;
+    }
+
+    &__group {
+      gap: 30px;
+      padding-right: 30px;
+    }
+  }
+}

@@ -1,0 +1,67 @@
+// ==========================================================================
+// Design tokens — NOVA Store
+// ==========================================================================
+
+// Colors
+$ink: #0b1220;
+$ink-soft: #334155;
+$muted: #64748b;
+$line: #e2e8f0;
+$line-soft: #eef2f6;
+$bg: #f6f8f9;
+$surface: #ffffff;
+$surface-alt: #f1f5f9;
+
+$brand: #0f766e;
+$brand-dark: #115e59;
+$brand-bright: #14b8a6;
+$brand-soft: #f0fdfa;
+$brand-tint: #ccfbf1;
+
+$accent: #f97316;
+$accent-soft: #fff7ed;
+$gold: #f59e0b;
+$danger: #dc2626;
+$success: #16a34a;
+$rose: #e11d48;
+$rose-soft: #fff1f2;
+
+// Hero background (matches the hero photograph)
+$hero-bg: #e8eaf7;
+
+// Typography
+$font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial,
+  sans-serif;
+$font-display: "Space Grotesk", $font-body;
+
+// Layout
+$container: 1240px;
+$gutter: 24px;
+$header-height: 72px;
+$announcement-height: 38px;
+
+// Radii
+$radius-sm: 10px;
+$radius-md: 16px;
+$radius-lg: 22px;
+$radius-xl: 30px;
+$radius-pill: 999px;
+
+// Motion
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+$transition: 0.25s ease;
+$transition-slow: 0.55s $ease;
+
+// Elevation
+$shadow-xs: 0 1px 2px rgba(11, 18, 32, 0.06);
+$shadow-sm: 0 6px 18px -8px rgba(11, 18, 32, 0.14);
+$shadow-md: 0 18px 40px -16px rgba(11, 18, 32, 0.22);
+$shadow-lg: 0 30px 70px -24px rgba(11, 18, 32, 0.35);
+
+// Z-index scale
+$z-header: 900;
+$z-search: 1060;
+$z-drawer: 1100;
+$z-modal: 1150;
+$z-toast: 1300;
+$z-progress: 1400;

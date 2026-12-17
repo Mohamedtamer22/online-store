@@ -1,0 +1,120 @@
+// ==========================================================================
+// 404 — Not found
+// ==========================================================================
+@use "../abstracts" as *;
+
+.not-found {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(560px, calc(100vh - #{$header-height} - #{$announcement-height}), 760px);
+  padding-block: clamp(56px, 8vw, 104px);
+  text-align: center;
+  background: linear-gradient(180deg, $surface 0%, $bg 100%);
+  overflow: hidden;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  &::before {
+    top: -140px;
+    right: -100px;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba($brand-bright, 0.16), transparent 66%);
+  }
+
+  &::after {
+    bottom: -160px;
+    left: -120px;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, rgba($accent, 0.1), transparent 66%);
+  }
+
+  &__inner {
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  &__code {
+    font-family: $font-display;
+    font-size: clamp(6.5rem, 20vw, 12rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.07em;
+    color: $ink;
+    animation: float-soft 6s ease-in-out infinite;
+
+    span {
+      color: $brand;
+    }
+  }
+
+  .eyebrow {
+    margin-top: 18px;
+  }
+
+  h1 {
+    margin-top: 12px;
+    font-size: clamp(1.8rem, 3.8vw, 2.6rem);
+  }
+
+  p {
+    max-width: 480px;
+    margin: 14px auto 0;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: $muted;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid $line-soft;
+    font-size: 0.84rem;
+    font-weight: 500;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: $ink-soft;
+      transition: color $transition;
+
+      i {
+        font-size: 0.76em;
+        color: $brand;
+      }
+
+      &:hover {
+        color: $brand;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__code {
+      animation: none;
+    }
+  }
+}

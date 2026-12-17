@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — NOVA Store</title>
+    <meta name="description" content="Learn how NOVA Store collects, uses, shares and protects your information, how cookies and local storage work and how to exercise your privacy rights." />
+    <meta name="theme-color" content="#0f766e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NOVA Store" />
+    <meta property="og:title" content="Privacy Policy — NOVA Store" />
+    <meta property="og:description" content="Learn how NOVA Store collects, uses, shares and protects your information, how cookies and local storage work and how to exercise your privacy rights." />
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Icons & styles -->
+    <link rel="stylesheet" href="./assets/css/all.min.css" />
+    <link rel="stylesheet" href="./assets/css/main.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Announcement bar -->
+    <div class="announcement">
+      <div class="container announcement__inner">
+        <div class="announcement__messages" data-announcement>
+          <p class="announcement__item is-active" data-announcement-item>
+            <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+            <span>Free worldwide shipping on orders over <strong>$75</strong></span>
+          </p>
+          <p class="announcement__item" data-announcement-item>
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>30-day easy returns &mdash; <strong>no questions asked</strong></span>
+          </p>
+          <p class="announcement__item" data-announcement-item>
+            <i class="fa-solid fa-tag" aria-hidden="true"></i>
+            <span>Extra 15% off with code <strong>NOVA15</strong></span>
+          </p>
+        </div>
+        <div class="announcement__links">
+          <a href="./help.html">Help centre</a>
+          <a href="./help.html#track">Track order</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header" id="site-header">
+      <div class="container site-header__inner">
+        <a href="./index.html" class="logo" aria-label="NOVA &mdash; home">
+          <span class="logo__mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19V5l14 14V5" />
+              </svg>
+            </span>
+            <span class="logo__text">NOVA</span>
+        </a>
+
+        <nav class="main-nav" id="main-nav" aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="./index.html" class="nav-link">Home</a></li>
+            <li><a href="./shop.html" class="nav-link">Shop</a></li>
+            <li><a href="./journal.html" class="nav-link">Journal</a></li>
+            <li><a href="./about.html" class="nav-link">About</a></li>
+            <li><a href="./contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            data-search-open
+            aria-label="Search products"
+            title="Search (Ctrl+K)"
+          >
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          </button>
+          <a
+            href="./wishlist.html"
+            class="icon-btn wishlist-link"
+            aria-label="View wishlist"
+          >
+            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            <span class="wishlist-count" id="wishlist-count" hidden>0</span>
+          </a>
+          <button
+            type="button"
+            class="icon-btn"
+            id="cart-btn"
+            aria-label="Open shopping bag"
+            aria-haspopup="dialog"
+            aria-controls="cart-drawer"
+          >
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+            <span class="cart-count" id="cart-count" hidden>0</span>
+          </button>
+          <button
+            type="button"
+            class="icon-btn nav-toggle"
+            id="nav-toggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="main-nav"
+          >
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+
+    <main id="main">
+      <!-- Page hero -->
+      <section class="page-hero page-hero--plain page-hero--compact" aria-labelledby="legal-hero-title">
+        <div class="container">
+          <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
+            <a href="./index.html">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">Privacy Policy</span>
+          </nav>
+          <h1 id="legal-hero-title">Privacy Policy</h1>
+          <p>How NOVA collects, uses and protects your information — in plain language.</p>
+        </div>
+      </section>
+
+      <!-- Legal content -->
+      <section class="legal-section" aria-label="Privacy Policy">
+        <div class="container">
+          <div class="legal-layout">
+            <aside class="legal-nav" aria-label="On this page">
+              <h2>On this page</h2>
+              <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#information">Information we collect</a></li>
+          <li><a href="#how-we-use">How we use information</a></li>
+          <li><a href="#cookies">Cookies & local storage</a></li>
+          <li><a href="#sharing">When we share information</a></li>
+          <li><a href="#your-rights">Your rights</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#retention">How long we keep data</a></li>
+          <li><a href="#contact-privacy">Contact us</a></li>
+              </ul>
+              <p class="legal-nav__meta">
+                Last updated: December 1, 2026<br />
+                Questions? <a href="mailto:hello@novastore.com">hello@novastore.com</a>
+              </p>
+            </aside>
+
+            <div class="legal-content">
+              <span class="legal-content__meta">
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                Last updated December 1, 2026
+              </span>
+              <div class="prose">
+                <h2 id="overview">Overview</h2>
+                <p>
+                  NOVA Store ("NOVA", "we", "us" or "our") respects your privacy.
+                  This policy explains what information we collect when you
+                  visit <strong>novastore.com</strong>, place an order or join our
+                  mailing list, how we use it and the choices you have.
+                </p>
+                <p>
+                  This is a demonstration storefront: ordering, payments and
+                  newsletter sign-ups are simulated in your browser and no
+                  personal data is sent to a server. The practices below describe
+                  how a live NOVA store would handle your information.
+                </p>
+
+                <h2 id="information">Information we collect</h2>
+                <p>We only collect what we need to serve you well:</p>
+                <ul>
+                  <li><strong>Details you give us</strong> — name, email address, delivery address, phone number and order contents when you buy, contact us or subscribe.</li>
+                  <li><strong>Order history</strong> — the products you buy, returns you request and gift card redemptions.</li>
+                  <li><strong>Device &amp; usage data</strong> — browser type, pages viewed and approximate region, collected in aggregate to improve the store.</li>
+                  <li><strong>Support conversations</strong> — messages you send us through the contact form or email.</li>
+                </ul>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Category</th>
+                        <th scope="col">Examples</th>
+                        <th scope="col">Why we collect it</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Contact details</th>
+                        <td>Name, email, phone</td>
+                        <td>Order updates and support</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Delivery details</th>
+                        <td>Street address, city, country</td>
+                        <td>Shipping and customs</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Payment confirmation</th>
+                        <td>Last four digits, card brand</td>
+                        <td>Fraud prevention and refunds</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Preferences</th>
+                        <td>Wishlist, recently viewed, size</td>
+                        <td>Personalising your experience</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <h2 id="how-we-use">How we use your information</h2>
+                <p>We use the information we collect to:</p>
+                <ul>
+                  <li>process orders, arrange delivery and handle returns or exchanges;</li>
+                  <li>send transactional messages such as order confirmations and dispatch notices;</li>
+                  <li>answer your questions and provide customer support;</li>
+                  <li>send style notes and offers when you have opted in to our newsletter — you can unsubscribe at any time;</li>
+                  <li>detect fraud, keep the store secure and meet legal obligations;</li>
+                  <li>understand which products and pages are most useful so we can improve NOVA.</li>
+                </ul>
+                <p>
+                  We never sell your personal information. We only share it with
+                  partners who help us run the store, as described below.
+                </p>
+
+                <h2 id="cookies">Cookies &amp; local storage</h2>
+                <p>
+                  NOVA uses a small amount of browser storage to make shopping
+                  smooth. In this demonstration store everything is stored locally
+                  in your browser and never leaves your device:
+                </p>
+                <ul>
+                  <li><strong>nova:cart:v1</strong> — keeps your shopping bag (product, size, colour and quantity) between visits.</li>
+                  <li><strong>nova:wishlist:v1</strong> — remembers the pieces you save.</li>
+                  <li><strong>nova:recent:v1</strong> — powers the "Recently viewed" row.</li>
+                </ul>
+                <p>
+                  In a live store we would also use essential cookies for
+                  checkout sessions and analytics cookies to measure performance.
+                  We do not use advertising trackers. You can clear these items
+                  at any time through your browser settings or by emptying your
+                  bag and wishlist.
+                </p>
+
+                <h2 id="sharing">When we share information</h2>
+                <p>We share personal information only with:</p>
+                <ul>
+                  <li><strong>Delivery partners</strong> such as national postal services and international couriers, to deliver your parcel;</li>
+                  <li><strong>Payment processors</strong> that encrypt and authorise card payments — we never store full card numbers;</li>
+                  <li><strong>Service providers</strong> that host the store, send emails or provide analytics, under contracts that protect your data;</li>
+                  <li><strong>Authorities</strong> where required by law or to protect the rights and safety of NOVA and our customers.</li>
+                </ul>
+                <p>
+                  Some of our partners operate outside your country. Where data
+                  crosses borders we rely on appropriate safeguards such as
+                  standard contractual clauses.
+                </p>
+
+                <h2 id="your-rights">Your rights</h2>
+                <p>Depending on where you live, you may have the right to:</p>
+                <ul>
+                  <li>access a copy of the personal information we hold about you;</li>
+                  <li>correct information that is inaccurate or incomplete;</li>
+                  <li>delete your information where we no longer need it;</li>
+                  <li>object to or restrict certain uses, including direct marketing;</li>
+                  <li>receive your information in a portable format;</li>
+                  <li>withdraw consent for marketing emails at any time.</li>
+                </ul>
+                <p>
+                  To exercise any of these rights, email
+                  <a href="mailto:hello@novastore.com">hello@novastore.com</a>. We
+                  reply within one business day and resolve requests within 30 days.
+                </p>
+
+                <h2 id="security">Security</h2>
+                <p>
+                  We protect your information with encryption in transit,
+                  access controls and encrypted payment processing. No method of
+                  transmission over the internet is completely secure, but we
+                  work hard to safeguard your details and will notify you
+                  promptly if a relevant breach occurs.
+                </p>
+
+                <h2 id="retention">How long we keep data</h2>
+                <ul>
+                  <li><strong>Order records</strong> — kept for seven years to meet tax and accounting rules.</li>
+                  <li><strong>Support messages</strong> — kept for two years after your last contact.</li>
+                  <li><strong>Newsletter details</strong> — kept until you unsubscribe.</li>
+                  <li><strong>Local browser storage</strong> — stays on your device until you clear it.</li>
+                </ul>
+
+                <h2 id="contact-privacy">Contact us</h2>
+                <p>
+                  If you have a question about this policy or your data, contact
+                  our privacy team at
+                  <a href="mailto:hello@novastore.com">hello@novastore.com</a> or
+                  write to us at 12 Tahrir Square, Downtown Cairo, Egypt. We may
+                  update this policy from time to time — the date at the top of
+                  this page always shows the latest version.
+                </p>
+
+                <div class="legal-note">
+                  <strong>Your privacy matters</strong>
+                  <p>
+                    We only collect what we need, never sell your data and make
+                    it easy to unsubscribe or ask us to delete your information.
+                    Need help? <a href="./contact.html">Contact our team</a>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div class="site-footer__brand">
+            <a href="./index.html" class="logo logo--light" aria-label="NOVA &mdash; home">
+              <span class="logo__mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19V5l14 14V5" />
+              </svg>
+            </span>
+            <span class="logo__text">NOVA</span>
+            </a>
+            <p>
+              Modern wardrobe essentials, designed with intent and shipped
+              worldwide. Considered fabrics, fair prices and a style that
+              travels well.
+            </p>
+            <div class="social-links">
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="NOVA on Facebook">
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="NOVA on Instagram">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="NOVA on Twitter">
+                <i class="fa-brands fa-twitter" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="NOVA on YouTube">
+                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="site-footer__title">Shop</h3>
+            <ul class="site-footer__links">
+              <li><a href="./shop.html">All products</a></li>
+              <li><a href="./shop.html?category=men">Men</a></li>
+              <li><a href="./shop.html?category=women">Women</a></li>
+              <li><a href="./shop.html?type=overshirts">Overshirts</a></li>
+              <li><a href="./shop.html?type=gifts">Gift cards</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="site-footer__title">Discover</h3>
+            <ul class="site-footer__links">
+              <li><a href="./journal.html">The Journal</a></li>
+              <li><a href="./about.html">Our story</a></li>
+              <li><a href="./wishlist.html">Wishlist</a></li>
+              <li><a href="./shop.html?filter=new">New arrivals</a></li>
+              <li><a href="./shop.html?filter=sale">Sale</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="site-footer__title">Support</h3>
+            <ul class="site-footer__links">
+              <li><a href="./help.html">Help centre</a></li>
+              <li><a href="./help.html#track">Track your order</a></li>
+              <li><a href="./help.html#shipping">Shipping &amp; delivery</a></li>
+              <li><a href="./help.html#returns">Returns &amp; refunds</a></li>
+              <li><a href="./contact.html">Contact us</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="site-footer__title">Get in touch</h3>
+            <ul class="site-footer__contact">
+              <li>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>12 Tahrir Square, Downtown Cairo, Egypt</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                <a href="mailto:hello@novastore.com">hello@novastore.com</a>
+              </li>
+              <li>
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                <a href="tel:+201001234567">+20 100 123 4567</a>
+              </li>
+            </ul>
+            <div class="site-footer__payments">
+              <img
+                src="./assets/images/pay/pay.png"
+                alt="Accepted payments: Visa, Mastercard, Maestro and American Express"
+                width="118"
+                height="25"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <p>&copy; <span data-year>2026</span> NOVA Store. All rights reserved.</p>
+          <div class="site-footer__legal">
+            <a href="./privacy.html">Privacy Policy</a>
+            <a href="./terms.html">Terms &amp; Conditions</a>
+            <span>
+              Crafted by
+              <a
+                href="https://www.linkedin.com/in/ahmedsamyop/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Ahmed ShaToT</a
+              >
+            </span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Search overlay -->
+    <div
+      class="search-overlay"
+      id="search-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search NOVA Store"
+      aria-hidden="true"
+      inert
+    >
+      <div class="search-overlay__panel">
+        <div class="search-overlay__head">
+          <div class="search-overlay__field">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <label class="sr-only" for="search-input">Search products</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search shirts, linen, gift cards&hellip;"
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              class="search-overlay__close"
+              id="search-close"
+              aria-label="Close search"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <p class="search-overlay__hint">
+            <kbd>/</kbd> or <kbd>Ctrl</kbd> + <kbd>K</kbd> to search anywhere &middot;
+            <kbd>Esc</kbd> to close
+          </p>
+        </div>
+        <div class="search-overlay__body">
+          <div class="search-overlay__chips">
+            <span>Popular</span>
+            <button type="button" data-search-term="linen">Linen</button>
+            <button type="button" data-search-term="overshirt">Overshirt</button>
+            <button type="button" data-search-term="floral">Floral</button>
+            <button type="button" data-search-term="gift card">Gift card</button>
+            <button type="button" data-search-term="shorts">Shorts</button>
+          </div>
+          <div id="search-results"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shopping bag drawer -->
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+    <aside
+      class="cart-drawer"
+      id="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-title"
+      aria-hidden="true"
+      inert
+    >
+      <div class="cart-drawer__header">
+        <h2 id="cart-title">Shopping bag <span id="cart-title-count">0</span></h2>
+        <button
+          type="button"
+          class="cart-drawer__close"
+          id="cart-close"
+          aria-label="Close shopping bag"
+        >
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="cart-drawer__body" id="cart-items"></div>
+      <div class="cart-drawer__footer" id="cart-footer" hidden>
+        <div class="ship-progress">
+          <p class="ship-progress__text" id="ship-message"></p>
+          <div class="ship-progress__bar" aria-hidden="true">
+            <div class="ship-progress__fill" id="ship-fill"></div>
+          </div>
+        </div>
+        <dl class="cart-totals">
+          <dt>Subtotal</dt>
+          <dd id="cart-subtotal">$0.00</dd>
+        </dl>
+        <p class="cart-note">
+          Shipping and taxes are calculated at checkout. Free shipping on orders
+          over $75.
+        </p>
+        <button type="button" class="btn btn--primary btn--block" id="checkout-btn">
+          Checkout
+          <i class="fa-solid fa-lock" aria-hidden="true"></i>
+        </button>
+      </div>
+    </aside>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="./assets/js/products.js"></script>
+    <script src="./assets/js/app.js"></script>
+  </body>
+</html>

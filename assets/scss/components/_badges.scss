@@ -1,0 +1,74 @@
+// ==========================================================================
+// Badges
+// ==========================================================================
+@use "../abstracts" as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: $radius-pill;
+  background: $ink;
+  color: #fff;
+  font-family: $font-body;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  &--sale {
+    background: $accent;
+  }
+
+  &--new {
+    background: $brand;
+  }
+
+  &--best {
+    background: $ink;
+  }
+
+  &--soft {
+    background: $brand-soft;
+    color: $brand-dark;
+    border: 1px solid rgba($brand, 0.16);
+  }
+}
+
+.cart-count,
+.wishlist-count {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: $radius-pill;
+  background: $accent;
+  color: #fff;
+  font-size: 0.67rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 0 0 2px $surface;
+  animation: pop-in 0.3s $ease both;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.wishlist-count {
+  background: $rose;
+}
+
+.badge--soft-warm {
+  background: $accent-soft;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}

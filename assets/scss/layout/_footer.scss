@@ -1,0 +1,227 @@
+// ==========================================================================
+// Site footer & back-to-top
+// ==========================================================================
+@use "../abstracts" as *;
+
+.site-footer {
+  position: relative;
+  padding-top: clamp(56px, 7vw, 84px);
+  background: $ink;
+  background-image: radial-gradient(
+      900px 420px at 8% -10%,
+      rgba($brand, 0.35),
+      transparent 65%
+    ),
+    radial-gradient(700px 360px at 100% 0%, rgba($brand-bright, 0.12), transparent 60%);
+  color: #94a3b8;
+  font-size: 0.92rem;
+  overflow: hidden;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1.55fr 0.82fr 0.9fr 0.95fr 1.2fr;
+    gap: 34px;
+
+    @include mq(xl) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 30px 26px;
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(sm) {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+  }
+
+  &__brand {
+    @include mq(xl) {
+      grid-column: 1 / -1;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    p {
+      max-width: 320px;
+      margin: 18px 0 20px;
+      line-height: 1.75;
+
+      @include mq(xl) {
+        max-width: 520px;
+      }
+    }
+  }
+
+  &__title {
+    margin-bottom: 18px;
+    font-family: $font-body;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 0;
+      color: #94a3b8;
+      transition: color $transition, transform $transition;
+
+      &:hover {
+        color: #fff;
+        transform: translateX(3px);
+      }
+    }
+  }
+
+  &__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      line-height: 1.55;
+    }
+
+    i {
+      width: 18px;
+      margin-top: 4px;
+      color: $brand-bright;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    a {
+      transition: color $transition;
+
+      &:hover {
+        color: #fff;
+      }
+    }
+  }
+
+  &__payments {
+    display: inline-flex;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #fff;
+
+    img {
+      width: auto;
+      height: 22px;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin-top: clamp(36px, 5vw, 56px);
+    padding-block: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    font-size: 0.82rem;
+    color: #7c8ba1;
+
+    a {
+      color: #cbd5e1;
+      transition: color $transition;
+
+      &:hover {
+        color: #fff;
+      }
+    }
+  }
+
+  &__legal {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    transition: background $transition, border-color $transition,
+      transform $transition, color $transition;
+    @include focus-ring;
+
+    &:hover {
+      background: $brand;
+      border-color: $brand;
+      color: #fff;
+      transform: translateY(-3px);
+    }
+  }
+}
+
+// Back to top ---------------------------------------------------------------
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: $z-header + 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: $ink;
+  color: #fff;
+  font-size: 0.95rem;
+  box-shadow: $shadow-md;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, transform 0.3s $ease, visibility 0.3s ease,
+    background $transition;
+  @include focus-ring;
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  &:hover {
+    background: $brand;
+  }
+
+  @include mq(sm) {
+    right: 14px;
+    bottom: 14px;
+    width: 42px;
+    height: 42px;
+  }
+}

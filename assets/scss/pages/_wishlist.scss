@@ -1,0 +1,87 @@
+// ==========================================================================
+// Wishlist page
+// ==========================================================================
+@use "../abstracts" as *;
+
+.wishlist {
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    margin-bottom: 26px;
+
+    &[hidden] {
+      display: none;
+    }
+
+    p {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: $ink-soft;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__empty {
+    border-style: solid;
+    border-color: $line;
+    background: linear-gradient(180deg, $surface 0%, $bg 100%);
+
+    i {
+      background: $rose-soft;
+      color: $rose;
+    }
+
+    .empty-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+
+      .btn {
+        margin-top: 0;
+      }
+    }
+  }
+
+  &__hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 0.8rem;
+    color: $muted;
+
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      padding: 2px 7px;
+      border: 1px solid $line;
+      border-bottom-width: 2px;
+      border-radius: 6px;
+      background: $surface;
+      font-family: $font-body;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: $ink-soft;
+    }
+  }
+}
+
+.wishlist-recommended {
+  &[hidden] {
+    display: none;
+  }
+}

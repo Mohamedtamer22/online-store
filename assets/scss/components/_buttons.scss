@@ -1,0 +1,183 @@
+// ==========================================================================
+// Buttons & chips
+// ==========================================================================
+@use "../abstracts" as *;
+
+.btn {
+  --btn-bg: #{$ink};
+  --btn-color: #ffffff;
+  --btn-border: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border: 1px solid var(--btn-border);
+  border-radius: $radius-pill;
+  background: var(--btn-bg);
+  color: var(--btn-color);
+  font-family: $font-body;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform $transition, background $transition,
+    box-shadow $transition, color $transition, border-color $transition;
+  @include focus-ring;
+
+  i {
+    font-size: 0.82em;
+    transition: transform $transition;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+
+    i.fa-arrow-right {
+      transform: translateX(3px);
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  &[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.btn--primary {
+  --btn-bg: #{$brand};
+
+  &:hover {
+    --btn-bg: #{$brand-dark};
+  }
+}
+
+.btn--dark {
+  --btn-bg: #{$ink};
+
+  &:hover {
+    --btn-bg: #1c2940;
+  }
+}
+
+.btn--light {
+  --btn-bg: #ffffff;
+  --btn-color: #{$ink};
+  --btn-border: #{$line};
+
+  &:hover {
+    --btn-border: #cbd5e1;
+  }
+}
+
+.btn--ghost {
+  --btn-bg: rgba(255, 255, 255, 0.55);
+  --btn-color: #{$ink};
+  --btn-border: rgba($ink, 0.12);
+
+  backdrop-filter: blur(8px);
+
+  &:hover {
+    --btn-bg: #ffffff;
+    --btn-border: rgba($ink, 0.24);
+  }
+}
+
+.btn--outline-light {
+  --btn-bg: transparent;
+  --btn-color: #ffffff;
+  --btn-border: rgba(255, 255, 255, 0.55);
+
+  &:hover {
+    --btn-bg: #ffffff;
+    --btn-color: #{$ink};
+    --btn-border: #ffffff;
+  }
+}
+
+.btn--sm {
+  padding: 10px 18px;
+  font-size: 0.86rem;
+}
+
+.btn--lg {
+  padding: 16px 32px;
+  font-size: 1rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+// Icon button ---------------------------------------------------------------
+.icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: $ink;
+  font-size: 1.02rem;
+  transition: background $transition, color $transition;
+  @include focus-ring;
+
+  &:hover {
+    background: $surface-alt;
+    color: $brand;
+  }
+}
+
+// Filter chips --------------------------------------------------------------
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border: 1px solid $line;
+  border-radius: $radius-pill;
+  background: $surface;
+  color: $ink-soft;
+  font-size: 0.87rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background $transition, color $transition,
+    border-color $transition, box-shadow $transition;
+  @include focus-ring;
+
+  span {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: $muted;
+    transition: color $transition;
+  }
+
+  &:hover {
+    border-color: rgba($brand, 0.4);
+    color: $brand;
+  }
+
+  &.is-active {
+    background: $ink;
+    border-color: $ink;
+    color: #fff;
+    box-shadow: $shadow-sm;
+
+    span {
+      color: rgba(255, 255, 255, 0.65);
+    }
+  }
+}

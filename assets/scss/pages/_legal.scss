@@ -1,0 +1,148 @@
+// ==========================================================================
+// Legal pages (Privacy Policy, Terms & Conditions)
+// ==========================================================================
+@use "../abstracts" as *;
+
+.table-wrap {
+  border: 1px solid $line-soft;
+  border-radius: $radius-lg;
+  background: $surface;
+  box-shadow: $shadow-xs;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+
+  .data-table {
+    min-width: 560px;
+  }
+}
+
+.legal-section {
+  padding-block: clamp(44px, 6vw, 80px);
+}
+
+.legal-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 64px);
+
+  @include mq(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.legal-nav {
+  position: sticky;
+  top: calc(#{$header-height} + 22px);
+  padding: 22px;
+  border: 1px solid $line-soft;
+  border-radius: $radius-lg;
+  background: $surface;
+  box-shadow: $shadow-xs;
+
+  h2 {
+    margin-bottom: 10px;
+    font-family: $font-body;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: $muted;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: $ink-soft;
+    transition: background $transition, color $transition;
+
+    &:hover {
+      background: $brand-soft;
+      color: $brand-dark;
+    }
+  }
+
+  &__meta {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid $line-soft;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: $muted;
+  }
+
+  @include mq(lg) {
+    position: static;
+
+    ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    a {
+      border: 1px solid $line-soft;
+      border-radius: $radius-pill;
+    }
+  }
+}
+
+.legal-content {
+  max-width: 800px;
+  min-width: 0;
+
+  &__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 6px 14px;
+    border-radius: $radius-pill;
+    background: $brand-soft;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: $brand-dark;
+
+    i {
+      color: $brand;
+      font-size: 0.8em;
+    }
+  }
+
+  .prose {
+    h2 {
+      scroll-margin-top: calc(#{$header-height} + 24px);
+    }
+  }
+}
+
+.legal-note {
+  margin-top: 36px;
+  padding: 20px 22px;
+  border: 1px solid rgba($brand, 0.16);
+  border-radius: $radius-md;
+  background: $brand-soft;
+
+  strong {
+    display: block;
+    font-family: $font-body;
+    font-size: 0.9rem;
+    color: $brand-dark;
+  }
+
+  p {
+    margin-top: 4px;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: $ink-soft;
+  }
+}

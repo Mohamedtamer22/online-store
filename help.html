@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Help Centre — NOVA Store</title>
+    <meta name="description" content="Find answers about shipping, delivery times, returns, refunds, order tracking, sizing, fabric care and payments — plus a demo order tracker and size charts." />
+    <meta name="theme-color" content="#0f766e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NOVA Store" />
+    <meta property="og:title" content="Help Centre — NOVA Store" />
+    <meta property="og:description" content="Find answers about shipping, delivery times, returns, refunds, order tracking, sizing, fabric care and payments — plus a demo order tracker and size charts." />
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Icons & styles -->
+    <link rel="stylesheet" href="./assets/css/all.min.css" />
+    <link rel="stylesheet" href="./assets/css/main.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Announcement bar -->
+    <div class="announcement">
+      <div class="container announcement__inner">
+        <div class="announcement__messages" data-announcement>
+          <p class="announcement__item is-active" data-announcement-item>
+            <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+            <span>Free worldwide shipping on orders over <strong>$75</strong></span>
+          </p>
+          <p class="announcement__item" data-announcement-item>
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>30-day easy returns &mdash; <strong>no questions asked</strong></span>
+          </p>
+          <p class="announcement__item" data-announcement-item>
+            <i class="fa-solid fa-tag" aria-hidden="true"></i>
+            <span>Extra 15% off with code <strong>NOVA15</strong></span>
+          </p>
+        </div>
+        <div class="announcement__links">
+          <a href="./help.html">Help centre</a>
+          <a href="./help.html#track">Track order</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header" id="site-header">
+      <div class="container site-header__inner">
+        <a href="./index.html" class="logo" aria-label="NOVA &mdash; home">
+          <span class="logo__mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19V5l14 14V5" />
+              </svg>
+            </span>
+            <span class="logo__text">NOVA</span>
+        </a>
+
+        <nav class="main-nav" id="main-nav" aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="./index.html" class="nav-link">Home</a></li>
+            <li><a href="./shop.html" class="nav-link">Shop</a></li>
+            <li><a href="./journal.html" class="nav-link">Journal</a></li>
+            <li><a href="./about.html" class="nav-link">About</a></li>
+            <li><a href="./contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            data-search-open
+            aria-label="Search products"
+            title="Search (Ctrl+K)"
+          >
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          </button>
+          <a
+            href="./wishlist.html"
+            class="icon-btn wishlist-link"
+            aria-label="View wishlist"
+          >
+            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            <span class="wishlist-count" id="wishlist-count" hidden>0</span>
+          </a>
+          <button
+            type="button"
+            class="icon-btn"
+            id="cart-btn"
+            aria-label="Open shopping bag"
+            aria-haspopup="dialog"
+            aria-controls="cart-drawer"
+          >
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+            <span class="cart-count" id="cart-count" hidden>0</span>
+          </button>
+          <button
+            type="button"
+            class="icon-btn nav-toggle"
+            id="nav-toggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="main-nav"
+          >
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+
+    <main id="main">
+      <!-- Page hero -->
+      <section class="page-hero page-hero--help" aria-labelledby="help-hero-title">
+        <div class="container">
+          <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
+            <a href="./index.html">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">Help centre</span>
+          </nav>
+          <h1 id="help-hero-title">Help centre</h1>
+          <p>
+            Answers to common questions about orders, shipping, returns, sizing
+            and payments — searchable in seconds.
+          </p>
+        </div>
+      </section>
+
+      <!-- Quick links -->
+      <section class="quick-links" aria-label="Popular help topics">
+        <div class="container">
+          <div class="quick-links__grid">
+            <a class="quick-link" href="#shipping">
+              <span class="quick-link__icon"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i></span>
+              <span class="quick-link__text">
+                <strong>Shipping &amp; delivery</strong>
+                <span>Times, rates &amp; tracking</span>
+              </span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a class="quick-link" href="#returns">
+              <span class="quick-link__icon"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></span>
+              <span class="quick-link__text">
+                <strong>Returns &amp; refunds</strong>
+                <span>Free 30-day returns</span>
+              </span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a class="quick-link" href="#track">
+              <span class="quick-link__icon"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i></span>
+              <span class="quick-link__text">
+                <strong>Track your order</strong>
+                <span>Find your parcel fast</span>
+              </span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a class="quick-link" href="#sizing">
+              <span class="quick-link__icon"><i class="fa-solid fa-ruler-combined" aria-hidden="true"></i></span>
+              <span class="quick-link__text">
+                <strong>Size &amp; fit</strong>
+                <span>Charts for tops &amp; bottoms</span>
+              </span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Help centre -->
+      <section class="section help-centre" aria-label="Help topics">
+        <div class="container">
+          <div class="help-centre__layout">
+            <div class="help-centre__main">
+              <!-- FAQ -->
+              <div class="help-block" id="faq">
+                <span class="eyebrow">Quick answers</span>
+                <h2 id="faq-title">Frequently asked questions</h2>
+                <p>
+                  Filter by topic or search all 14 answers — from
+                  dispatch times to caring for linen.
+                </p>
+
+                <div class="help-toolbar">
+                  <div class="help-search">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <label class="sr-only" for="help-search">Search help articles</label>
+                    <input
+                      type="search"
+                      id="help-search"
+                      placeholder="Search help — e.g. refund, shipping, size…"
+                      autocomplete="off"
+                    />
+                  </div>
+                  <button type="button" class="text-btn" id="help-clear">
+                    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                    Reset filters
+                  </button>
+                </div>
+
+                <div class="help-chips" role="group" aria-label="Filter help by category">
+                  <button type="button" class="chip is-active" data-help-category="all" aria-pressed="true">All topics</button>
+                  <button type="button" class="chip" data-help-category="shipping" aria-pressed="false">Shipping</button>
+                  <button type="button" class="chip" data-help-category="orders" aria-pressed="false">Orders</button>
+                  <button type="button" class="chip" data-help-category="returns" aria-pressed="false">Returns</button>
+                  <button type="button" class="chip" data-help-category="sizing" aria-pressed="false">Sizing & care</button>
+                  <button type="button" class="chip" data-help-category="payments" aria-pressed="false">Payments</button>
+                </div>
+
+                <div class="help-meta">
+                  <span id="help-count" aria-live="polite">All 14 answers</span>
+                  <span>
+                    Still stuck?
+                    <a class="text-btn" href="./contact.html">
+                      Contact support <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                  </span>
+                </div>
+
+                <div class="help-faq-list" data-reveal>
+                  <details class="faq-item" data-help-faq="shipping" data-search="shipping delivery time dispatch egypt international days" open>
+                <summary>How long does delivery take?</summary>
+                <div class="faq-item__body">
+                  <p>Orders are dispatched within 24 hours. Standard delivery takes 3–5 business days inside Egypt and 7–14 business days internationally. Express delivery options and live estimates are shown at checkout before you pay.</p>
+                </div>
+              </details>
+                  <details class="faq-item" data-help-faq="shipping" data-search="countries international worldwide ship where">
+                <summary>Do you ship internationally?</summary>
+                <div class="faq-item__body">
+                  <p>Yes — NOVA ships to more than 40 countries across the Middle East, Europe, North America, Asia and Africa. Enter your address at checkout to see the exact shipping options available for your destination.</p>
+                </div>
+              </details>
+                  <details class="faq-item" data-help-faq="shipping" data-search="cost price free shipping threshold 75 customs duties tax">
+                <summary>How much does shipping cost?</summary>
+                <div class="faq-item__body">
+                  <p>Standard shipping is free on all orders over $75. Below that threshold, rates start from $6 and are calculated at checkout by destination. Import duties and taxes are included where possible; any local charges are shown before payment.</p>
+                </div>
+              </details>
+                  <details class="faq-item" data-help-faq="shipping" data-search="dispatch processing time when ship out">
+                <summary>When will my order be dispatched?</summary>
+                <div class="faq-item__body">
+                  <p>Orders placed before 2 pm (GMT+2) on a working day are packed and handed to the courier the same day. Orders placed later, or on weekends, are dispatched the next working day.</p>
+                </div>
+              </details>
+                  <details class="faq-item" data-help-faq="orders" data-search="track order tracking number status parcel">
+                <summary>How can I track my order?</summary>
+                <div class="faq-item__body">
+                  <p>As soon as your parcel leaves our studio you'll receive an email with a tracking link. You can also use the order tracker lower on this page — enter your order number (like NV-10482) and the email used at checkout.</p>
+                </div>
+              </details>
+                  <details class="faq-item" data-help-faq="orders" data-search="change cancel edit address order mistake">
+                <summary>Can I change or cancel my order?</summary>
+                <div class="faq-item__body">
+                  <p>If your order hasn't been dispatched yet, we can usually change the address, size or colour — or cancel it entirely. Email hello@novastore.com with your order number as soon as possible and we'll do our best to catch it in time.</p>
+                </div>
+              </details>
+                  <details class="faq-item" data-help-faq="returns" data-search="return policy 30 days refund exchange unworn">
+                <summary>What is your return policy?</summary>
+                <div class="faq-item__body">
+                  <p>We offer free returns within 30 days of delivery. Items should be unworn, unwashed and in their original packaging with tags attached. For hygiene reasons, gift cards cannot be returned.</p>
+                </div>
+              </details>
+                  <details class="faq-item" data-help-faq="returns" data-search="start return exchange prepaid label how">
+                <summary>How do I start a return or exchange?</summary>
+                <div class="faq-item__body">
+                  <p>Email hello@novastore.com with your order number and the items you'd like to return or exchange. We'll send a prepaid return label and simple instructions within one business day.</p>
+                </div>
+              </details>
+                  <details class="faq-item" data-help-faq="returns" data-search="refund money back when long">
+                <summary>When will I receive my refund?</summary>
+                <div class="faq-item__body">
+                  <p>Once your return reaches our studio it is inspected within 2 business days. Refunds are issued to your original payment method immediately after inspection and typically appear within 5–10 business days.</p>
+                </div>
+              </details>
+                  <details class="faq-item" data-help-faq="sizing" data-search="size fit measure chart guide between sizes">
+                <summary>How do I choose the right size?</summary>
+                <div class="faq-item__body">
+                  <p>Every product page has a Size Guide with body measurements in centimetres. Our pieces are cut for a relaxed, true-to-size fit — if you're between sizes or prefer a roomier look, we recommend sizing up.</p>
+                </div>
+              </details>
+                  <details class="faq-item" data-help-faq="sizing" data-search="care wash linen fabric iron cotton">
+                <summary>How do I care for linen and printed fabrics?</summary>
+                <div class="faq-item__body">
+                  <p>Wash cold on a gentle cycle with similar colours and hang to dry in the shade. Warm iron while slightly damp. Printed styles should be washed inside out to keep colours bright for longer.</p>
+                </div>
+              </details>
+                  <details class="faq-item" data-help-faq="payments" data-search="payment methods visa mastercard maestro amex cash cod">
+                <summary>Which payment methods do you accept?</summary>
+                <div class="faq-item__body">
+                  <p>We accept Visa, Mastercard, Maestro and American Express, as well as cash on delivery inside Egypt. All online payments are encrypted and processed by a PCI-compliant payment provider.</p>
+                </div>
+              </details>
+                  <details class="faq-item" data-help-faq="payments" data-search="secure safe encrypted card details protection">
+                <summary>Is my payment information secure?</summary>
+                <div class="faq-item__body">
+                  <p>Absolutely. We never see or store your full card details — payments are encrypted and handled by our PCI-compliant payment partner. Look for the padlock in your browser on every page of the store.</p>
+                </div>
+              </details>
+                  <details class="faq-item" data-help-faq="payments" data-search="gift card voucher promo code nova15 balance">
+                <summary>Do you offer gift cards?</summary>
+                <div class="faq-item__body">
+                  <p>Yes — digital NOVA gift cards are available in $25, $50 and $100 denominations and are delivered instantly by email. They never expire and can be combined with promotional codes like NOVA15.</p>
+                </div>
+              </details>
+                </div>
+
+                <div class="empty-state" id="help-empty" hidden>
+                  <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                  <h3>No answers found</h3>
+                  <p>
+                    Try a different keyword or reset the filters — or send our
+                    team a message and we'll help you personally.
+                  </p>
+                  <a href="./contact.html" class="btn btn--dark btn--sm">
+                    Contact support
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Shipping -->
+              <div class="help-block" id="shipping">
+                <span class="eyebrow">Shipping &amp; delivery</span>
+                <h2>Where we ship and how long it takes</h2>
+                <p>
+                  Every order is packed by hand in recycled packaging and
+                  dispatched from our Cairo studio within 24 hours. Free
+                  standard shipping applies to orders over $75.
+                </p>
+                <div class="table-wrap" data-reveal>
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Destination</th>
+                        <th scope="col">Standard time</th>
+                        <th scope="col">Express time</th>
+                        <th scope="col">Standard cost</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Egypt</th>
+                        <td>3–5 business days</td>
+                        <td>1–2 business days</td>
+                        <td>Free over $75 · else $5</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Middle East</th>
+                        <td>5–8 business days</td>
+                        <td>2–3 business days</td>
+                        <td>Free over $75 · else $9</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Europe &amp; UK</th>
+                        <td>7–10 business days</td>
+                        <td>3–4 business days</td>
+                        <td>Free over $75 · else $12</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">North America</th>
+                        <td>8–12 business days</td>
+                        <td>4–5 business days</td>
+                        <td>Free over $75 · else $14</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Asia, Africa &amp; Oceania</th>
+                        <td>10–14 business days</td>
+                        <td>5–7 business days</td>
+                        <td>Free over $75 · else $15</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="steps">
+                  <article class="step-card" data-reveal>
+                    <span class="step-card__num">01</span>
+                    <h3>Order placed</h3>
+                    <p>You'll get an instant confirmation email with your order number and summary.</p>
+                  </article>
+                  <article class="step-card" data-reveal style="--reveal-delay: 80ms">
+                    <span class="step-card__num">02</span>
+                    <h3>Packed with care</h3>
+                    <p>Our team checks, wraps and hands your parcel to the courier within 24 hours.</p>
+                  </article>
+                  <article class="step-card" data-reveal style="--reveal-delay: 160ms">
+                    <span class="step-card__num">03</span>
+                    <h3>On its way</h3>
+                    <p>Track every step with your tracking link — or use the tracker below.</p>
+                  </article>
+                </div>
+              </div>
+
+              <!-- Returns -->
+              <div class="help-block" id="returns">
+                <span class="eyebrow">Returns &amp; refunds</span>
+                <h2>Changed your mind? No problem.</h2>
+                <p>
+                  If something isn't quite right, you have 30 days from delivery
+                  to return it for free — unworn, unwashed and in its original
+                  packaging. Here's how it works.
+                </p>
+                <div class="steps">
+                  <article class="step-card" data-reveal>
+                    <span class="step-card__num">01</span>
+                    <h3>Start your return</h3>
+                    <p>Email hello@novastore.com with your order number and the items you'd like to return.</p>
+                  </article>
+                  <article class="step-card" data-reveal style="--reveal-delay: 80ms">
+                    <span class="step-card__num">02</span>
+                    <h3>Send it back</h3>
+                    <p>We'll email a prepaid return label within one business day. Drop the parcel at any partner point.</p>
+                  </article>
+                  <article class="step-card" data-reveal style="--reveal-delay: 160ms">
+                    <span class="step-card__num">03</span>
+                    <h3>Get refunded</h3>
+                    <p>We inspect your return within 2 business days and refund your original payment method.</p>
+                  </article>
+                </div>
+              </div>
+
+              <!-- Track -->
+              <div class="help-block" id="track">
+                <span class="eyebrow">Order tracking</span>
+                <h2>Track your order</h2>
+                <div class="track-layout">
+                  <div>
+                    <p>
+                      Enter your order number and the email you used at checkout
+                      to see where your parcel is. You'll find your order number
+                      at the top of your confirmation email — it looks like
+                      <strong>NV-10482</strong>.
+                    </p>
+                    <ul class="track-points">
+                      <li>
+                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                        Tracking updates within 24 hours of dispatch
+                      </li>
+                      <li>
+                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                        Works for both standard and express delivery
+                      </li>
+                      <li>
+                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                        Need help? Email hello@novastore.com
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="help-side-card" data-reveal>
+                    <form id="track-form" novalidate>
+                      <div class="field">
+                        <label class="field__label" for="track-order">Order number</label>
+                        <input
+                          class="field__control"
+                          type="text"
+                          id="track-order"
+                          name="order"
+                          placeholder="e.g. NV-10482"
+                          autocomplete="off"
+                          required
+                        />
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="track-email">Email address</label>
+                        <input
+                          class="field__control"
+                          type="email"
+                          id="track-email"
+                          name="email"
+                          placeholder="you@example.com"
+                          autocomplete="email"
+                          required
+                        />
+                      </div>
+                      <button type="submit" class="btn btn--primary btn--sm btn--block">
+                        Track order
+                        <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i>
+                      </button>
+                      <p class="form-status" id="track-status" role="status" aria-live="polite"></p>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sizing -->
+              <div class="help-block" id="sizing">
+                <span class="eyebrow">Size &amp; fit</span>
+                <h2>Size charts</h2>
+                <p>
+                  Measurements are in centimetres and refer to body measurements.
+                  Between sizes? Choose the larger one for a relaxed NOVA fit.
+                </p>
+                <div class="size-tables">
+                  <div class="table-wrap" data-reveal>
+                    <table class="data-table">
+                      <caption class="sr-only">Size chart for shirts, tops and overshirts</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Size</th>
+                          <th scope="col">Chest</th>
+                          <th scope="col">Waist</th>
+                          <th scope="col">Hip</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><th scope="row">XS</th><td>84–88</td><td>68–72</td><td>88–92</td></tr>
+                        <tr><th scope="row">S</th><td>90–94</td><td>74–78</td><td>94–98</td></tr>
+                        <tr><th scope="row">M</th><td>96–102</td><td>80–86</td><td>100–106</td></tr>
+                        <tr><th scope="row">L</th><td>104–110</td><td>88–94</td><td>108–114</td></tr>
+                        <tr><th scope="row">XL</th><td>112–118</td><td>96–102</td><td>116–122</td></tr>
+                        <tr><th scope="row">XXL</th><td>120–128</td><td>104–112</td><td>124–132</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="table-wrap" data-reveal style="--reveal-delay: 80ms">
+                    <table class="data-table">
+                      <caption class="sr-only">Size chart for shorts and bottoms</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Size</th>
+                          <th scope="col">Waist</th>
+                          <th scope="col">Hip</th>
+                          <th scope="col">Inseam</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><th scope="row">XS</th><td>64–68</td><td>88–92</td><td>18</td></tr>
+                        <tr><th scope="row">S</th><td>70–74</td><td>94–98</td><td>18.5</td></tr>
+                        <tr><th scope="row">M</th><td>76–82</td><td>100–106</td><td>19</td></tr>
+                        <tr><th scope="row">L</th><td>84–90</td><td>108–114</td><td>19.5</td></tr>
+                        <tr><th scope="row">XL</th><td>92–98</td><td>116–122</td><td>20</td></tr>
+                        <tr><th scope="row">XXL</th><td>100–108</td><td>124–132</td><td>20.5</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="help-centre__aside" aria-label="Help sidebar">
+              <div class="help-side-card help-side-card--brand" data-reveal>
+                <span class="eyebrow">We're here</span>
+                <h3>Still need a hand?</h3>
+                <p>
+                  Our Cairo-based support team replies within one business day,
+                  Sunday to Thursday, 9:00–18:00 (GMT+2).
+                </p>
+                <a href="./contact.html" class="btn btn--light btn--sm">
+                  Contact support
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+
+              <div class="help-side-card" data-reveal style="--reveal-delay: 80ms">
+                <span class="eyebrow">On this page</span>
+                <ul>
+                  <li><a href="#faq"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> FAQ &amp; search</a></li>
+                  <li><a href="#shipping"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Shipping &amp; delivery</a></li>
+                  <li><a href="#returns"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Returns &amp; refunds</a></li>
+                  <li><a href="#track"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Track your order</a></li>
+                  <li><a href="#sizing"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Size charts</a></li>
+                </ul>
+              </div>
+
+              <div class="help-side-card" data-reveal style="--reveal-delay: 160ms">
+                <span class="eyebrow">Good to know</span>
+                <ul>
+                  <li><a href="./privacy.html"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Privacy Policy</a></li>
+                  <li><a href="./terms.html"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Terms &amp; Conditions</a></li>
+                  <li><a href="./shop.html"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Shop all products</a></li>
+                  <li><a href="./journal.html"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> The NOVA Journal</a></li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div class="site-footer__brand">
+            <a href="./index.html" class="logo logo--light" aria-label="NOVA &mdash; home">
+              <span class="logo__mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19V5l14 14V5" />
+              </svg>
+            </span>
+            <span class="logo__text">NOVA</span>
+            </a>
+            <p>
+              Modern wardrobe essentials, designed with intent and shipped
+              worldwide. Considered fabrics, fair prices and a style that
+              travels well.
+            </p>
+            <div class="social-links">
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="NOVA on Facebook">
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="NOVA on Instagram">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="NOVA on Twitter">
+                <i class="fa-brands fa-twitter" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="NOVA on YouTube">
+                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="site-footer__title">Shop</h3>
+            <ul class="site-footer__links">
+              <li><a href="./shop.html">All products</a></li>
+              <li><a href="./shop.html?category=men">Men</a></li>
+              <li><a href="./shop.html?category=women">Women</a></li>
+              <li><a href="./shop.html?type=overshirts">Overshirts</a></li>
+              <li><a href="./shop.html?type=gifts">Gift cards</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="site-footer__title">Discover</h3>
+            <ul class="site-footer__links">
+              <li><a href="./journal.html">The Journal</a></li>
+              <li><a href="./about.html">Our story</a></li>
+              <li><a href="./wishlist.html">Wishlist</a></li>
+              <li><a href="./shop.html?filter=new">New arrivals</a></li>
+              <li><a href="./shop.html?filter=sale">Sale</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="site-footer__title">Support</h3>
+            <ul class="site-footer__links">
+              <li><a href="./help.html">Help centre</a></li>
+              <li><a href="./help.html#track">Track your order</a></li>
+              <li><a href="./help.html#shipping">Shipping &amp; delivery</a></li>
+              <li><a href="./help.html#returns">Returns &amp; refunds</a></li>
+              <li><a href="./contact.html">Contact us</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="site-footer__title">Get in touch</h3>
+            <ul class="site-footer__contact">
+              <li>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>12 Tahrir Square, Downtown Cairo, Egypt</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                <a href="mailto:hello@novastore.com">hello@novastore.com</a>
+              </li>
+              <li>
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                <a href="tel:+201001234567">+20 100 123 4567</a>
+              </li>
+            </ul>
+            <div class="site-footer__payments">
+              <img
+                src="./assets/images/pay/pay.png"
+                alt="Accepted payments: Visa, Mastercard, Maestro and American Express"
+                width="118"
+                height="25"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <p>&copy; <span data-year>2026</span> NOVA Store. All rights reserved.</p>
+          <div class="site-footer__legal">
+            <a href="./privacy.html">Privacy Policy</a>
+            <a href="./terms.html">Terms &amp; Conditions</a>
+            <span>
+              Crafted by
+              <a
+                href="https://www.linkedin.com/in/ahmedsamyop/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Ahmed ShaToT</a
+              >
+            </span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Search overlay -->
+    <div
+      class="search-overlay"
+      id="search-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search NOVA Store"
+      aria-hidden="true"
+      inert
+    >
+      <div class="search-overlay__panel">
+        <div class="search-overlay__head">
+          <div class="search-overlay__field">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <label class="sr-only" for="search-input">Search products</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search shirts, linen, gift cards&hellip;"
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              class="search-overlay__close"
+              id="search-close"
+              aria-label="Close search"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <p class="search-overlay__hint">
+            <kbd>/</kbd> or <kbd>Ctrl</kbd> + <kbd>K</kbd> to search anywhere &middot;
+            <kbd>Esc</kbd> to close
+          </p>
+        </div>
+        <div class="search-overlay__body">
+          <div class="search-overlay__chips">
+            <span>Popular</span>
+            <button type="button" data-search-term="linen">Linen</button>
+            <button type="button" data-search-term="overshirt">Overshirt</button>
+            <button type="button" data-search-term="floral">Floral</button>
+            <button type="button" data-search-term="gift card">Gift card</button>
+            <button type="button" data-search-term="shorts">Shorts</button>
+          </div>
+          <div id="search-results"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shopping bag drawer -->
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+    <aside
+      class="cart-drawer"
+      id="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-title"
+      aria-hidden="true"
+      inert
+    >
+      <div class="cart-drawer__header">
+        <h2 id="cart-title">Shopping bag <span id="cart-title-count">0</span></h2>
+        <button
+          type="button"
+          class="cart-drawer__close"
+          id="cart-close"
+          aria-label="Close shopping bag"
+        >
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="cart-drawer__body" id="cart-items"></div>
+      <div class="cart-drawer__footer" id="cart-footer" hidden>
+        <div class="ship-progress">
+          <p class="ship-progress__text" id="ship-message"></p>
+          <div class="ship-progress__bar" aria-hidden="true">
+            <div class="ship-progress__fill" id="ship-fill"></div>
+          </div>
+        </div>
+        <dl class="cart-totals">
+          <dt>Subtotal</dt>
+          <dd id="cart-subtotal">$0.00</dd>
+        </dl>
+        <p class="cart-note">
+          Shipping and taxes are calculated at checkout. Free shipping on orders
+          over $75.
+        </p>
+        <button type="button" class="btn btn--primary btn--block" id="checkout-btn">
+          Checkout
+          <i class="fa-solid fa-lock" aria-hidden="true"></i>
+        </button>
+      </div>
+    </aside>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="./assets/js/products.js"></script>
+    <script src="./assets/js/app.js"></script>
+    <script src="./assets/js/help.js"></script>
+  </body>
+</html>

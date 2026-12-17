@@ -1,0 +1,110 @@
+// ==========================================================================
+// Shared inner-page hero
+// ==========================================================================
+@use "../abstracts" as *;
+
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(68px, 9vw, 112px);
+  text-align: center;
+  color: #fff;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      180deg,
+      rgba(9, 14, 30, 0.3) 0%,
+      rgba(9, 14, 30, 0.55) 100%
+    );
+  }
+
+  &--shop {
+    background-image: url("../images/banner/b1.jpg");
+  }
+
+  &--about,
+  &--contact {
+    background-image: url("../images/about/banner.png");
+  }
+
+  &--journal {
+    background-image: url("../images/blog/b2.jpg");
+  }
+
+  &--wishlist {
+    background-image: url("../images/banner/b4.jpg");
+  }
+
+  &--help {
+    background-image: url("../images/blog/b3.jpg");
+  }
+
+  &--plain {
+    background-color: $ink;
+    background-image: radial-gradient(
+        760px 360px at 10% 0%,
+        rgba($brand, 0.55),
+        transparent 62%
+      ),
+      radial-gradient(
+        560px 320px at 95% 100%,
+        rgba($brand-bright, 0.22),
+        transparent 60%
+      );
+  }
+
+  &--compact {
+    padding-block: clamp(44px, 6vw, 72px);
+  }
+
+  &__breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.68);
+
+    a {
+      transition: color $transition;
+
+      &:hover {
+        color: #fff;
+      }
+    }
+
+    i {
+      font-size: 0.58rem;
+      opacity: 0.6;
+    }
+
+    [aria-current="page"] {
+      color: #fff;
+    }
+  }
+
+  h1 {
+    margin-top: 16px;
+    color: #fff;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    max-width: 580px;
+    margin: 14px auto 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 1.02rem;
+  }
+}

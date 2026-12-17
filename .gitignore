@@ -1,0 +1,14 @@
+# dependencies
+node_modules/
+
+# logs & caches
+npm-debug.log*
+.npm/
+.cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Sass source maps (not used in this build)
+*.css.map
